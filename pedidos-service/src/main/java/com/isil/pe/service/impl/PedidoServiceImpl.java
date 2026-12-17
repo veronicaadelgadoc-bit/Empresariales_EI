@@ -156,6 +156,16 @@ public class PedidoServiceImpl implements PedidoService {
     Pedido pedido = new Pedido(cliente.trim(), reserva.getCodigo(), reserva.getNombre(),
             reserva.getPrecio(), cantidad, total);
 
+    /*
+     * EI - Consistencia distribuida (MySQL vs SQL Server):
+     * en este punto Inventario (Jakarta/SQL Server) YA confirmó la reserva en su
+     * propia transacción. @Transactional solo cubre MySQL: si el INSERT o el commit
+     * del pedido fallan, la reserva remota NO se revierte (no existe transacción
+     * distribuida ni compensación automática). El resultado sería stock descontado
+     * sin pedido. Por eso no se repite automáticamente el POST de reserva ante un
+     * timeout (evita reservas duplicadas) y la API responde 503 pidiendo verificar
+     * stock/pedidos antes de reintentar. Riesgo documentado en el README e informe.
+     */
     return pedidoRepository.save(pedido);
   }
 
