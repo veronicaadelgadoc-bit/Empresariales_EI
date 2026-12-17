@@ -7,18 +7,39 @@ spring:
     web-application-type: servlet
   http:
     clients:
-      connect-timeout: 2s
-      read-timeout: 5s
+      connect-timeout: ${GATEWAY_CONNECT_TIMEOUT:2s}
+      read-timeout: ${GATEWAY_READ_TIMEOUT:5s}
   cloud:
     gateway:
       server:
         webmvc:
+          # El Gateway solo enruta: no contiene reglas de negocio.
           routes:
+            # [Previa] Registro y listado de pedidos.
             - id: pedidos
               uri: lb://pedidos-service
               predicates:
                 - Path=/api/v1/pedidos
                 - Method=GET,POST
+            # [EI - nueva] Revisión de un pedido. Ruta específica: solo POST
+            # /api/v1/pedidos/{id}/revisiones. La lectura interna
+            # GET /api/v1/pedidos/revisiones NO se publica (la consume Reportes).
+            - id: pedidos-revision
+              uri: lb://pedidos-service
+              predicates:
+                - Path=/api/v1/pedidos/{id}/revisiones
+                - Method=POST
+            # [EI - nueva, explícita] Consultas de revisión de Reportes.
+            # /api/v1/reportes/revisiones -> /pedidos-reportes-service/api/v1/pedidos/revisiones
+            # /api/v1/reportes/estadisticas/revisiones -> .../api/v1/pedidos/estadisticas/revisiones
+            - id: reportes-revisiones
+              uri: lb://pedidos-reportes-service
+              predicates:
+                - Path=/api/v1/reportes/revisiones,/api/v1/reportes/estadisticas/revisiones
+                - Method=GET
+              filters:
+                - RewritePath=/api/v1/reportes(?<r>.*), /pedidos-reportes-service/api/v1/pedidos$\{r}
+            # [Previa] Reportes históricos (compatibilidad de rutas previas).
             - id: reportes
               uri: lb://pedidos-reportes-service
               predicates:
@@ -26,7 +47,7 @@ spring:
                 - Method=GET
               filters:
                 - RewritePath=/api/v1/reportes(?<r>.*), /pedidos-reportes-service/api/v1/pedidos$\{r}
-            # Catalogo: HTTP directo a WildFly, sin Eureka.
+            # [Previa] Catálogo: HTTP directo a WildFly, sin Eureka. Solo GET.
             - id: inventario-productos
               uri: ${INVENTARIO_ORIGIN:http://localhost:8082}
               predicates:
@@ -34,7 +55,8 @@ spring:
                 - Method=GET
               filters:
                 - SetPath=/inventario-service/api/inventario/productos
-            # Stock: conserva el codigo recibido en la ruta publica.
+            # [Previa] Stock: conserva el código recibido en la ruta pública. Solo GET.
+            # La reserva (POST .../reservas) NO se publica: Pedidos la invoca por HTTP directo.
             - id: inventario-stock
               uri: ${INVENTARIO_ORIGIN:http://localhost:8082}
               predicates:
