@@ -45,3 +45,33 @@ code { font-family: Consolas, monospace; }
     .titulo-tabla-acciones { flex-direction: column; align-items: stretch; }
     .titulo-tabla-acciones .boton-link { align-self: flex-start; }
 }
+
+/* ===== EI: Supervisión de pedidos ===== */
+.resumen-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+}
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+}
+.indicador-valor { font-size: 1.6rem; font-weight: 700; }
+.indicador-etiqueta { font-size: .85rem; color: #475569; }
+.filtro { display: flex; align-items: flex-end; gap: 8px; }
+.form-revisar { display: flex; gap: 6px; align-items: center; }
+.form-revisar input { min-width: 160px; }
+.estado {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-size: .8rem;
+    font-weight: 600;
+}
+.estado-revisado { background: #dcfce7; color: #166534; }
+.estado-pendiente { background: #fef3c7; color: #92400e; }

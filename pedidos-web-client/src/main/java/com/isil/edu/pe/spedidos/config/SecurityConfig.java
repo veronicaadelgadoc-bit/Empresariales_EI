@@ -33,6 +33,11 @@ public class SecurityConfig {
               .hasAnyRole("OPERADOR", "CONSULTA")
             .requestMatchers(HttpMethod.GET, "/reportes/pedidos", "/reportes/pedidos/**")
               .hasAnyRole("OPERADOR", "CONSULTA")
+            // EI - Supervision: CONSULTA solo lee; solo OPERADOR registra revisiones (CSRF activo).
+            .requestMatchers(HttpMethod.GET, "/supervision/pedidos")
+              .hasAnyRole("OPERADOR", "CONSULTA")
+            .requestMatchers(HttpMethod.POST, "/supervision/pedidos/*/revisar")
+              .hasRole("OPERADOR")
             .anyRequest().authenticated()
         )
         .formLogin(Customizer.withDefaults())
