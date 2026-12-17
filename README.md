@@ -1,8 +1,8 @@
 # Sistema de Pedidos · Revisión distribuida de pedidos (EI · NRC 4622)
 
 > **Curso:** Desarrollo de Aplicaciones Empresariales Avanzado · ISIL · 2026-20
-> **Rama evaluada:** `feature/ei-grupo-03` · **Hash inicial:** `7afd39db3d6835da0908695cce7c2b10cf4efc2a` · **Hash final:** `<hash final>`
-> **Video:** `<URL del video>`
+> **Rama evaluada:** `feature/ei-grupo-03` · **Hash inicial:** `7afd39db3d6835da0908695cce7c2b10cf4efc2a` · **Hash final:** `b7e531faaeeb4a1ee30e91fff63d7f49fed1519b` (código/pruebas)
+> **Video:** https://www.youtube.com/watch?v=oVHdAKGm_fc
 
 Evolución del Sistema de Pedidos hacia una solución de microservicios que **supervisa y revisa pedidos** conservando la trazabilidad local, con contratos REST, interoperabilidad **Spring Boot ↔ Jakarta EE**, **Eureka**, **API Gateway**, **Actuator**, clientes HTTP (`RestClient`) y pruebas reproducibles (Postman + JUnit).
 
@@ -238,7 +238,7 @@ cd ../pedidos-web-client && ./mvnw test
 | pedidos-web-client | `RevisionRestClient`, `SupervisionPedidoController`, `supervision-pedidos.jsp`, reglas de seguridad, enlace desde `pedidos.jsp`, estilos, pruebas |
 | discovery-server, inventario-service | Sin cambios de código (se reutilizan) |
 
-**Origen PA4:** `<indicar si se reutilizó la PA4 de un integrante (nombre, repositorio/commit) o si se implementó solo el núcleo mínimo en esta rama>`.
+**Origen PA4:** `Núcleo mínimo implementado en esta rama sobre los ZIP S15 del docente.`.
 
 ## 13. Limitaciones
 
